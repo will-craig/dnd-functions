@@ -1,0 +1,51 @@
+{
+  "Pace": {
+    "Fast" : {
+      "Minute": {
+        "Amount": 400,
+        "Description": "feet"
+      },
+      "Hour": {
+        "Amount": 4,
+        "Description": "miles"
+      },
+      "Day": {
+        "Amount": 30,
+        "Description": "miles"
+      }
+    },
+    "Normal": {
+      "Minute": {
+        "Amount": 300,
+        "Description": "feet"
+      },
+      "Hour": {
+        "Amount": 3,
+        "Description": "miles"
+      },
+      "Day": {
+        "Amount": 24,
+        "Description": "miles"
+      }
+    },
+    "Slow": {
+      "Minute": {
+        "Amount": 200,
+        "Description": "feet"
+      },
+      "Hour": {
+        "Amount": 2,
+        "Description": "miles"
+      },
+      "Day": {
+        "Amount": 18,
+        "Description": "miles"
+      }
+    }
+  },
+  "Map": {
+    "Square": 1,
+    "Miles": 6
+  }
+  
+}

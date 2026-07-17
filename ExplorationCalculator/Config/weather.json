@@ -1,0 +1,34 @@
+{
+  "Weather": {
+    "ClearSkies": {
+      "Description":"The horizon is sharp and bright; every sound carries in the still air.",
+      "Effect": "Visibility excellent Advantage on Hunting/Foraging",
+      "TravelModifier": 0
+    },
+    "Overcast": {
+      "Description":"Grey light diffuses across the snowfields; distant shapes blur",
+      "Effect": "No benefits or penalties",
+      "TravelModifier": 0
+    },
+    "LightSnow": {
+      "Description":"Soft flakes drift endlessly, muffling sound and obscuring footprints.",
+      "Effect": "Tracks become harder to follow: (-1 to survival checks), (Stealth Checks +3) ",
+      "TravelModifier": 0
+    },
+    "HeavySnow": {
+      "Description":"Snow thickens into sheets, layering over tracks and slowing progress",
+      "Effect": "Poor Visibility: (Disadvantage on Ranged Attacks and Perception checks). Tracks are a lot harder to follow (-2 to survival checks), (Stealth Checks +5)",
+      "TravelModifier": -1
+    },
+    "BitingWind": {
+      "Description":"A cutting wind scours the plains; even thick furs can’t stop the chill. The skin lacerates. The bones rattle",
+      "Effect": "Constitution Save DC12? If fail: Take 2D4 cold and 1 level Exhaustion. Else: Push on uneffectd. Disadvantage with ranged attacks. Animals take shelter (-3 to survival checks), (Stealth Checks +5)",
+      "TravelModifier": -1
+    },
+    "Whiteout": {
+      "Description":"A blinding blast of swirling snow suddenly devours the world",
+      "Effect": "Constitution Save DC12? If fail: Take 2D4 cold and 1 level Exhaustion. Impossible to move forward, it can be risked on a Survival DC18. Failing Causes party to move back 1d4 spaces. Foraging is almost impossible (survival check to forage DC25). Must have appropriate shelter otherwise can not long rest. Random encounters skip until weather passes. Poor Visibility (Disadvantage on Ranged Attack), (Stealth Checks +10)",
+      "TravelModifier": -5
+    }
+  }
+}

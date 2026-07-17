@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ExplorationCalculator.Tests/ExplorationCalculator.Tests.csproj" />
+  <Project Path="ExplorationCalculator/ExplorationCalculator.csproj" />
+</Solution>
