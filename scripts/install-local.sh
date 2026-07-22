@@ -6,9 +6,10 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 project_root="$(cd -- "$script_dir/.." && pwd)"
 solution="$project_root/exploration-calculator.slnx"
 project="$project_root/ExplorationCalculator/ExplorationCalculator.csproj"
-publish_dir="$project_root/ExplorationCalculator/bin/Release/net10.0/osx-arm64/publish"
 install_dir="${HOME:?HOME must be set}/.local/share/exploration-calculator"
 bin_dir="$HOME/.local/bin"
+publish_dir="$(mktemp -d "${TMPDIR:-/tmp}/exploration-calculator-publish.XXXXXX")"
+trap 'rm -rf -- "$publish_dir"' EXIT
 
 printf '%s\n' 'Running tests...'
 dotnet test "$solution"
@@ -23,10 +24,10 @@ dotnet publish "$project" \
 
 printf 'Installing to %s...\n' "$install_dir"
 mkdir -p "$install_dir" "$bin_dir"
-rsync -a "$publish_dir/" "$install_dir/"
+rsync -a --delete "$publish_dir/" "$install_dir/"
 
 printf 'Refreshing %s...\n' "$bin_dir/exploration"
-ln -sfn "$install_dir/ExplorationCalculator" "$bin_dir/exploration"
+ln -sfn "$install_dir/exploration" "$bin_dir/exploration"
 
 printf '%s\n' 'Verifying installed command...'
 "$bin_dir/exploration" --help

@@ -1,0 +1,144 @@
+{
+  "Encounters": [
+    {
+      "Roll": 1,
+      "Title": "Thunderous Omen of Talos - The Storm God's Verdict",
+      "Description": "First you see it, a microsecond later you hear it; a deafening crack rips through the still air, echoing across the tundra. A pine tree explodes into splinters only meters ahead, showering the snow with burning shards, as if a mighty hammer smote it in twain. The wind goes utterly still and the air tastes of metal. What could this be?",
+      "PlayerInteractions": ["PCs can investigate the split tree (DC 12 Arcana or Religion -> faint divine charge).", "A cleric or paladin might feel a sudden pull of intuition.", "PCs may try to speak a prayer or offer blood or a weapon to the snow."],
+      "Outcomes": ["Religion DC 10: This was a sign.", "DC 14: Talos approves -> 7 days clear skies.", "Fail: Talos is angered -> 7-day storm curse.", "Players must decide whether to appease him, ignore it, or treat it as superstition.", "Alternatively, if the party has been particularly violent in their recent encounter, Talos approves. This is a sign of favour from Talos, known as the Raging One. It seems that he approves of your recent choices and tendency towards bloodshed over diplomacy. This is a positive omen..."]
+    },
+    {
+      "Roll": 2,
+      "Title": "Bitter Cold Sickness - Frost in the Blood",
+      "Description": "A cold wind knifes through armor and bone alike. Within hours, lips sting, hands numb, and chests tighten with frost-sharp pain. You fight through it and push on through the cold, but a sinking feeling grows. From within you feel really warm; the early warning sign that fever is about to settle in.",
+      "PlayerInteractions": ["Build a fire, though the wind repeatedly threatens to snuff it out.", "Use medicine or herbs to prevent the sickness.", "Wrap clothes tighter and rearrange gear.", "Cast spells (e.g., Produce Flame, Prestidigitation).", "Seek shelter.", "Any appropriate action could give advantage on the Constitution save."],
+      "Outcomes": ["Constitution save DC 15.", "Failure -> poisoned for 1d6 days. Before the end of the day you are taken sick and shivering violently.", "Can be remedied with medicine and prayer."]
+    },
+    {
+      "Roll": 3,
+      "Title": "The Dead Caravan - No Country for Cold Men",
+      "Description": "The snowfield opens into a silent tragedy - sleds overturned, horses stiff in the rigor mortis of death, shapes of bodies frozen mid-panic. A dozen or so large men have been hacked to death before you: axes embedded in skulls, limbs lopped off, a total bloodbath decorating the wind-scoured ice. What happened here...?",
+      "PlayerInteractions": ["Investigate bodies: Medicine DC 10 suggests these people killed each other.", "Search camp: find a broken weapon haft, torn coat, empty boot tracks, and a sturdy-looking strongbox. Investigation DC 10 suggests they were fighting over it.", "The lockbox is a difficult DC 20 Sleight of Hand lock to pick.", "The lockbox contains 1d100 platinum coins.", "After taking the lockbox, a strong, ominous gust of wind blows. You are not quite sure what this means, but for some reason your mind remembers a saying about a butterfly flapping its wings... It probably means nothing."],
+      "Outcomes": ["Taking the loot triggers The White Drifter.", "PCs may choose to bury the bodies, bless the site, or avoid touching anything - a moral decision with long-term consequences."]
+    },
+    {
+      "Roll": 4,
+      "Title": "Owlbear Cave - Unwelcome Company",
+      "Description": "You stumble across the mouth of a cave, which offers shelter from the biting wind. A warm breath of fog drifts outwards, welcoming you in. Do you seek shelter or push on...? As you enter and your eyes slowly adjust to the darkness, you realise you are not alone in the cave. A low, rumbling growl answers your footsteps. Two bright eyes gleam in the dark. A humungous owlbear has taken shelter and looks to be hibernating. Or it was, and opens its eyes and begins to awake slowly, coming back to reality from a long, deep sleep... How do you act?",
+      "PlayerInteractions": ["Approach stealthily and gauge its mood.", "Attempt to scare it off (torches, noise, intimidation).", "Use bait to lure it out.", "Flee.", "Fight."],
+      "Outcomes": ["Claiming the cave means a safe rest."]
+    },
+    {
+      "Roll": 5,
+      "Title": "Thin Ice River Crossing - The Cracking Mirror",
+      "Description": "A wide expanse of powdery snow stretches across a valley - too smooth, too perfect. As someone steps forward, a sharp 'CRACK' echoes, spiderwebbing outward. Below is rushing, frigid water.",
+      "PlayerInteractions": ["Test the ice using poles, rope, or thrown stones.", "Crawl across on stomachs to distribute weight.", "Search for a safer crossing.", "Use magic (e.g., Shape Water, Freeze).", "Retreat one square."],
+      "Outcomes": ["Acrobatics check DC 12 for each character who risks crossing; with advantage if they do something clever.", "Failure -> cold shock, exhaustion, or retreat 1 square."]
+    },
+    {
+      "Roll": 6,
+      "Title": "Bottomless Fissure - The Pale Abyss",
+      "Description": "Just as you pass through some large cedar trees, you suddenly notice a long hairline crack stretching across the terrain - nearly invisible until the light hits it just so, due to the snow. A huge crevasse, fifty meters wide, drops into unfathomable darkness. A cold wind rises from below. If you fail to spot it, you march on earnestly through the trees and realise all too late: a huge crevasse, 60 metres wide, drops into unfathomable darkness. Tumbling down 50 feet, you take 5d6 bludgeoning damage, land on a ledge, and break an ankle in the fall (limp condition).",
+      "PlayerInteractions": ["Point man rolls Perception DC 12 to spot the fissure.", "Impossible to go around without backtracking one square.", "Try to jump (almost impossible).", "Build a bridge (large cedar trees are nearby).", "Go around (loses time).", "Use rope or improvised anchors.", "Send a familiar or scout ahead."],
+      "Outcomes": []
+    },
+    {
+      "Roll": 7,
+      "Title": "Stampede of Reindeer - A Wall of Panic",
+      "Description": "As you trudge on through some vegetation, you begin to feel vibrations. The snow shakes and starts to drop from the bushes around you. The air fills with frantic snorts. A herd of reindeer bursts over a ridge in chaotic thunder.",
+      "PlayerInteractions": ["If traveling fast: Dexterity save DC 10 or be knocked prone and take 1d10 bludgeoning damage.", "If traveling slowly: the party can hunt them (Survival DC 12 or ranged attack roll).", "Dodge and dive (Dexterity saves).", "Try to calm or redirect the herd (Animal Handling).", "Attempt to hunt one in the chaos.", "Climb to higher ground.", "Use magic to part the herd."],
+      "Outcomes": ["Potential injury.", "Food reward.", "A memorable action set piece."]
+    },
+    {
+      "Roll": 8,
+      "Title": "Yeti Silhouette - The White Watcher",
+      "Description": "A shadow on the horizon. A shape you faintly make out to be a man stands upon a snowy ridge, unmoving, outlined in a pale halo of drifting frost. The mountain wind howls behind it.",
+      "PlayerInteractions": ["Approach cautiously.", "Signal or shout.", "Try to hide and observe.", "Track it.", "Retreat."],
+      "Outcomes": ["Pursuing -> Yeti encounter.", "Ignoring -> it slowly turns and vanishes, a tension-building standoff."]
+    },
+    {
+      "Roll": 9,
+      "Title": "The Three-Eyed Raven - Ill Omen",
+      "Description": "A raven lands in a nearby tree, feathers ruffled by the wind. It turns its head, revealing a third eye, milky white, staring with unnatural calm.",
+      "PlayerInteractions": ["Study it (Arcana/Nature).", "Attempt to scare it off (it does not react at first).", "Follow it.", "Capture it (extremely difficult)."],
+      "Outcomes": ["Bad omen -> morale impact.", "PCs feel watched.", "Morale -1."]
+    },
+    {
+      "Roll": 10,
+      "Title": "Snow Skull Drift - Faces in the Snow",
+      "Description": "A gust carves a skull shape in a drift - hollow-eyed, eerily perfect - before it collapses back into formless snow.",
+      "PlayerInteractions": ["Check for magic.", "Look for footprints.", "Debate whether it was natural.", "Try to find more strange shapes."],
+      "Outcomes": ["Bad omen effect.", "Morale -1.", "The next weather roll is at a disadvantage."]
+    },
+    {
+      "Roll": 11,
+      "Title": "White Raven - The Sentinel",
+      "Description": "A pure white raven circles overhead, wings silent, then lands a short distance away. It cocks its head, studies the party, then hops a few paces further - as if beckoning.",
+      "PlayerInteractions": ["Follow it.", "Offer food.", "Identify if magical.", "Watch where it leads."],
+      "Outcomes": ["Neutral omen.", "Could lead to shelter, or just vanish - a mystical breadcrumb."]
+    },
+    {
+      "Roll": 12,
+      "Title": "Strange Blue Mushrooms - Snowcap Shrooms",
+      "Description": "At the base of a fallen tree, small blue mushrooms glow faintly, releasing gentle steam that smells faintly of mint and ozone.",
+      "PlayerInteractions": ["Study them (Nature/Arcana).", "Harvest carefully.", "Cook them.", "Eat them (INT buff).", "Try feeding them to a mount."],
+      "Outcomes": ["Eating -> +2 INT checks for 1 hour.", "1-in-6 chance of mild hallucination.", "Constitution save DC 10 + 2 for each mushroom eaten, or risk immediate bowel discharge before the end of the day causing -1 morale.", "An odd, useful, slightly risky find."]
+    },
+    {
+      "Roll": 13,
+      "Title": "Mountain Sheep - A Quiet Meal (Food Opportunity)",
+      "Description": "Among wind-scoured rocks, a small herd of mountain goats grazes on exposed lichen, their breaths fogging the wind. They watch cautiously but do not flee immediately. Perception reveals the sheep have three eyes.",
+      "PlayerInteractions": ["DC 10 Survival: can be hunted (2d4 rations); high Survival gives 3d4, critical gives 4d4.", "Can be gently coaxed (Animal Handling DC 14), giving advantage on the hunt."],
+      "Outcomes": ["Useful resource.", "Peaceful interlude with a choice."]
+    },
+    {
+      "Roll": 14,
+      "Title": "Axe Beak Herd - Feathered Sled Dogs",
+      "Description": "Four tall, strong axe beaks stomp through the snow, pecking at frozen berries. They eye the party with wary intelligence.",
+      "PlayerInteractions": ["Hunt for 1d6 rations each.", "Tame for travel (DC 15). A great practical resource, but loud."],
+      "Outcomes": ["Potential mounts.", "Or a chaotic chase - a versatile event."]
+    },
+    {
+      "Roll": 15,
+      "Title": "Igloo / Log Shelter - Someone Was Here",
+      "Description": "A rough igloo or abandoned logging shelter sits half-buried in snow. Wind is blocked completely inside its shadowy nook.",
+      "PlayerInteractions": ["Safe place to long rest.", "Investigation DC 12 -> 4 frozen rations.", "Find a bottle of whiskey."],
+      "Outcomes": []
+    },
+    {
+      "Roll": 16,
+      "Title": "Cave Shelter (Empty) - Warm Stone Refuge",
+      "Description": "A rocky outcropping opens into a surprisingly dry and sheltered cave. Looking inside, you see old soot stains on the ceiling. Someone camped here long ago.",
+      "PlayerInteractions": ["Search (DC 12 -> find minor gear).", "Rest."],
+      "Outcomes": ["Free long rest without expending a travel day.", "Can wait out bad weather without Constitution saves."]
+    },
+    {
+      "Roll": 17,
+      "Title": "Frostflower - The Winter's Jewel",
+      "Description": "A tiny blue-white flower blooms in defiance of the cold, petals luminous and trembling in the wind. Despite all odds, this seemingly rare flower survives in an arctic desert.",
+      "PlayerInteractions": ["Leave it alone -> morale +1.", "Pick it -> disadvantage on weather.", "The flower is worth 50-200 gp."],
+      "Outcomes": ["A beautiful moral temptation."]
+    },
+    {
+      "Roll": 18,
+      "Title": "Jon Thaw the Ranger - A Friend in the Cold",
+      "Description": "A white-scaled dragonborn trudges toward the party through driving snow. His cloak trails behind him like a tattered banner, and frost clings to his horns. You recognise him.\n\nBeside him, a proud axe beak struts through the drifts, feathers dusted in ice.\n\nJon Thaw pauses in the wind.\n\"You walk in the wrong direction,\" he says.\n\"Storm's hunting tonight.\"\n\nHe gestures to the wide expanse, speaking like someone who has spent too long listening to the wind.\n\n\"For a fee, I'll take you through the white. His axe beak he calls 'Hailstone.'\"",
+      "PlayerInteractions": ["Hire him.", "Trade with him.", "Ask about landmarks.", "Share a meal."],
+      "Outcomes": ["Can hire him as a guide; he can roll all Survival checks for the party with advantage.", "Knows local terrain; a great optional ally.", "Can scout ahead."]
+    },
+    {
+      "Roll": 19,
+      "Title": "The Comet & Southern Star - Skyfire Blessing",
+      "Description": "A shimmering comet streaks across the daytime sky - impossible, brilliant - followed by a faint flicker from the southern star. The air feels lighter.",
+      "PlayerInteractions": ["Make wishes.", "Offer prayers.", "Track the comet's direction.", "Study celestial signs."],
+      "Outcomes": ["Morale +1.", "Next weather roll has advantage.", "A magical, uplifting omen."]
+    },
+    {
+      "Roll": 20,
+      "Title": "A Peaceful Day - The Silence of Mercy",
+      "Description": "The wind softens. The sun peeks through the clouds. For the first time in days, the cold feels gentle. No threats. The cold feels less cruel for once.",
+      "PlayerInteractions": [],
+      "Outcomes": ["Morale +1.", "Weather roll automatically 6."]
+    }
+  ]
+}
