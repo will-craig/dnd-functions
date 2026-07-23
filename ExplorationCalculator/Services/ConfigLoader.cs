@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using ExplorationCalculator.Config.Model;
 using ExplorationCalculator.Domain.Enums;
 
@@ -10,7 +9,7 @@ public interface IConfigLoader
     ExplorationConfig Load();
 }
 
-public class ConfigLoader : IConfigLoader
+public sealed class ConfigLoader : IConfigLoader
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -18,16 +17,12 @@ public class ConfigLoader : IConfigLoader
         AllowTrailingCommas = true
     };
 
+
     private readonly string _configDirectory;
 
     public ConfigLoader(string? configDirectory = null)
     {
         _configDirectory = string.IsNullOrWhiteSpace(configDirectory) ? ResolveConfigDirectory() : configDirectory;
-    }
-
-    static ConfigLoader()
-    {
-        JsonOptions.Converters.Add(new JsonStringEnumConverter());
     }
 
     public ExplorationConfig Load()
@@ -108,13 +103,13 @@ public class ConfigLoader : IConfigLoader
     {
         var candidates = new[]
         {
-            Path.Combine(AppContext.BaseDirectory, "Config"),
-            Path.Combine(Directory.GetCurrentDirectory(), "Config"),
-            Path.Combine(Directory.GetCurrentDirectory(), "ExplorationCalculator", "Config")
+            Path.Combine(AppContext.BaseDirectory, "Configuration"),
+            Path.Combine(Directory.GetCurrentDirectory(), "Configuration"),
+            Path.Combine(Directory.GetCurrentDirectory(), "ExplorationCalculator", "Configuration")
         };
 
         return candidates.FirstOrDefault(Directory.Exists)
-            ?? throw new DirectoryNotFoundException("Could not find the Config directory.");
+            ?? throw new DirectoryNotFoundException("Could not find the Configuration directory.");
     }
 
 }

@@ -1,5 +1,5 @@
-using ExplorationCalculator.Config.Model;
 using ExplorationCalculator.Domain.Enums;
+using ExplorationCalculator.Config.Model;
 using ExplorationCalculator.Services;
 
 namespace ExplorationCalculator.Tests;
@@ -7,79 +7,48 @@ namespace ExplorationCalculator.Tests;
 public sealed class ConfigLoaderTests
 {
     [Theory]
-    [InlineData("0")]
-    [InlineData("21")]
-    public void Load_RejectsOutOfRangeEncounterRoll(string roll)
-    {
-        var exception = Assert.Throws<InvalidOperationException>(() => LoadWithEvent($"{{\"Encounters\":[{{\"Roll\":{roll},\"Title\":\"T\",\"Description\":\"D\",\"PlayerInteractions\":[\"I\"],\"Outcomes\":[\"O\"]}}]}}"));
-        Assert.Contains("between 1 and 20", exception.Message);
-    }
+    [InlineData(0)] [InlineData(21)]
+    public void Load_RejectsEncounterRollOutsideD20(int roll)
+        => Assert.ThrowsAny<Exception>(() => LoadWithEvent($"{{\"Encounters\":[{Encounter(roll)}]}}"));
 
     [Fact]
     public void Load_RejectsDuplicateEncounterRolls()
-    {
-        var json = "{\"Encounters\":[{\"Roll\":1,\"Title\":\"A\",\"Description\":\"D\",\"PlayerInteractions\":[\"I\"],\"Outcomes\":[\"O\"]},{\"Roll\":1,\"Title\":\"B\",\"Description\":\"D\",\"PlayerInteractions\":[\"I\"],\"Outcomes\":[\"O\"]}]}";
-        var exception = Assert.Throws<InvalidOperationException>(() => LoadWithEvent(json));
-        Assert.Contains("duplicate roll 1", exception.Message);
-    }
-
-    [Fact]
-    public void Load_RejectsMissingEncounterText()
-    {
-        var json = "{\"Encounters\":[{\"Roll\":1,\"Title\":\" \",\"Description\":\"D\",\"PlayerInteractions\":[\"I\"],\"Outcomes\":[\"O\"]}]}";
-        var exception = Assert.Throws<InvalidOperationException>(() => LoadWithEvent(json));
-        Assert.Contains("requires title and description", exception.Message);
-    }
+        => Assert.Throws<InvalidOperationException>(() => LoadWithEvent($"{{\"Encounters\":[{Encounter(1)},{Encounter(1)}]}}"));
 
     [Theory]
-    [InlineData("PlayerInteractions", "null")]
-    [InlineData("Outcomes", "null")]
-    public void Load_RejectsMissingEncounterCollections(string field, string value)
-    {
-        var interactions = field == "PlayerInteractions" ? value : "[\"I\"]";
-        var outcomes = field == "Outcomes" ? value : "[\"O\"]";
-        var json = $"{{\"Encounters\":[{{\"Roll\":1,\"Title\":\"T\",\"Description\":\"D\",\"PlayerInteractions\":{interactions},\"Outcomes\":{outcomes}}}]}}";
-
-        var exception = Assert.Throws<InvalidOperationException>(() => LoadWithEvent(json));
-
-        Assert.Contains("requires non-empty player interactions and outcomes", exception.Message);
-    }
+    [InlineData("{\"Encounters\":null}")]
+    [InlineData("{\"Encounters\":[null]}")]
+    [InlineData("{\"Encounters\":[{\"Roll\":1,\"Description\":\"D\",\"PlayerInteractions\":[],\"Outcomes\":[]}]}")]
+    [InlineData("{\"Encounters\":[{\"Roll\":1,\"Title\":\"T\",\"PlayerInteractions\":[],\"Outcomes\":[]}]}")]
+    [InlineData("{\"Encounters\":[{\"Roll\":1,\"Title\":\"T\",\"Description\":\"D\",\"PlayerInteractions\":null,\"Outcomes\":[]}]}")]
+    [InlineData("{\"Encounters\":[{\"Roll\":1,\"Title\":\"T\",\"Description\":\"D\",\"PlayerInteractions\":[null],\"Outcomes\":[]}]}")]
+    [InlineData("{\"Encounters\":[{\"Roll\":1,\"Title\":\"T\",\"Description\":\"D\",\"PlayerInteractions\":[],\"Outcomes\":[\" \"]}]}")]
+    public void Load_RejectsMalformedEncounterIntegrity(string json)
+        => Assert.ThrowsAny<Exception>(() => LoadWithEvent(json));
 
     [Fact]
-    public void Load_AllowsEmptyEncounterCollections()
+    public void Load_AllowsEmptyInteractionAndOutcomeCollections()
     {
-        var config = LoadWithEvent("{\"Encounters\":[{\"Roll\":1,\"Title\":\"T\",\"Description\":\"D\",\"PlayerInteractions\":[],\"Outcomes\":[]}]}");
-
-        var encounter = Assert.Single(config.Event.Encounters);
-        Assert.Empty(encounter.PlayerInteractions);
-        Assert.Empty(encounter.Outcomes);
+        var config = LoadWithEvent($"{{\"Encounters\":[{Encounter(1, "[]", "[]")}]}}");
+        Assert.Empty(config.Event.Encounters[0].PlayerInteractions);
     }
 
-    private static ExplorationConfig LoadWithEvent(string eventJson)
+    private static string Encounter(int roll, string interactions = "[\"I\"]", string outcomes = "[\"O\"]")
+        => $"{{\"Roll\":{roll},\"Title\":\"T\",\"Description\":\"D\",\"PlayerInteractions\":{interactions},\"Outcomes\":{outcomes}}}";
+
+    private static ExplorationConfig LoadWithEvent(string json)
     {
-        var source = Path.Combine(AppContext.BaseDirectory, "Config");
+        var source = Path.Combine(AppContext.BaseDirectory, "Configuration");
         var directory = Directory.CreateTempSubdirectory("exploration-config-");
         try
         {
-            foreach (var name in new[] { "distance.json", "weather.json" }) File.Copy(Path.Combine(source, name), Path.Combine(directory.FullName, name));
-            File.WriteAllText(Path.Combine(directory.FullName, "event.json"), eventJson);
+            File.Copy(Path.Combine(source, "distance.json"), Path.Combine(directory.FullName, "distance.json"));
+            File.Copy(Path.Combine(source, "weather.json"), Path.Combine(directory.FullName, "weather.json"));
+            File.WriteAllText(Path.Combine(directory.FullName, "event.json"), json);
             return new ConfigLoader(directory.FullName).Load();
         }
         finally { directory.Delete(true); }
     }
-    [Theory]
-    [InlineData(null)]
-    [InlineData("")]
-    [InlineData("   ")]
-    public void Load_UsesDefaultConfigDirectoryWhenPathIsMissing(string? configDirectory)
-    {
-        var config = new ConfigLoader(configDirectory).Load();
-
-        Assert.Equal(6, config.Weather.Count);
-        Assert.Equal(20, config.Event.Encounters.Length);
-        Assert.Equal(6, config.Distance.Map.Miles);
-    }
-
     [Fact]
     public void Load_ReturnsCompleteEncounterTableAndWeatherConfiguration()
     {

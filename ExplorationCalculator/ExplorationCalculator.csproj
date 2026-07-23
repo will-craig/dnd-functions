@@ -9,7 +9,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <None Update="Config/*.json">
+        <PackageReference Include="System.CommandLine" Version="2.0.10" />
+        <None Update="Configuration/*.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
     </ItemGroup>
